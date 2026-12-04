@@ -4,7 +4,7 @@ import { useLang } from '../LanguageContext'
 import { isSetUp, setupVault, unlockVault, listItems, deleteItem, wipeVault } from '../lib/vault'
 import AddEvidence from '../components/AddEvidence'
 import EvidenceCard from '../components/EvidenceCard'
-
+import EvidenceReport from '../components/EvidenceReport'
 const input =
   'w-full rounded-xl border border-purple-200 p-3 bg-white focus:outline-none focus:ring-2 focus:ring-purple-400'
 
@@ -22,6 +22,7 @@ export default function Vault() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [showAdd, setShowAdd] = useState(Boolean(prefill))
+  const [showReport, setShowReport] = useState(false)
 
   useEffect(() => {
     if (!window.crypto?.subtle) {
@@ -70,6 +71,7 @@ export default function Vault() {
     setKey(null)
     setItems([])
     setStatus('locked')
+    setShowReport(false)
   }
 
   async function handleDelete(id) {
@@ -147,7 +149,9 @@ export default function Vault() {
       </form>
     )
   }
-
+  if (showReport) {
+    return <EvidenceReport items={items} onClose={() => setShowReport(false)} />
+  }
   // Open vault
   return (
     <div className="space-y-4">
@@ -173,6 +177,14 @@ export default function Vault() {
           {t('addEvidence')}
         </button>
       )}
+      {items.length > 0 && !showAdd && (
+  <button
+    onClick={() => setShowReport(true)}
+    className="w-full border-2 border-purple-700 text-purple-700 font-semibold py-3 rounded-xl"
+  >
+    {t('exportReport')}
+  </button>
+)}
 
       {items.length === 0 && !showAdd && (
         <p className="text-center text-gray-500 text-sm">{t('noEvidence')}</p>
