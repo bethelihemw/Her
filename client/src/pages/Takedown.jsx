@@ -12,7 +12,7 @@ const CONTACTS = [
 export default function Takedown() {
   const { lang, t } = useLang()
   const [platform, setPlatform] = useState(null)
-  const steps = platform ? PLATFORMS[platform][lang] : []
+  const steps = platform ? (PLATFORMS[platform][lang] || PLATFORMS[platform].am) : []
 
   return (
     <div className="space-y-5">
@@ -28,6 +28,10 @@ export default function Takedown() {
         <Link to="/vault" className="inline-block mt-3 bg-purple-700 text-white text-sm font-semibold px-4 py-2 rounded-lg">
           {t('openVault')}
         </Link>
+      </div>
+            <div className="bg-blue-50 border border-blue-300 rounded-xl p-4">
+        <p className="font-semibold text-blue-900">{t('blockTipTitle')}</p>
+        <p className="text-sm text-blue-900 mt-1">{t('blockTipText')}</p>
       </div>
 
       {/* Choose platform */}

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useLang } from '../LanguageContext'
 
@@ -23,6 +23,19 @@ export default function Check() {
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState(null)
   const [error, setError] = useState('')
+  const [online, setOnline] = useState(navigator.onLine)
+
+  // Watch the internet connection
+  useEffect(() => {
+    const on = () => setOnline(true)
+    const off = () => setOnline(false)
+    window.addEventListener('online', on)
+    window.addEventListener('offline', off)
+    return () => {
+      window.removeEventListener('online', on)
+      window.removeEventListener('offline', off)
+    }
+  }, [])
 
   async function handleCheck() {
     if (!text.trim() || loading) return
@@ -30,15 +43,15 @@ export default function Check() {
     setError('')
     setResult(null)
 
-    // Give up after 30 seconds so she's never stuck waiting
+    // Give up after 60 seconds so she's never stuck waiting
     const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 30000)
+    const timer = setTimeout(() => controller.abort(), 60000)
 
     try {
       const res = await fetch(`${API}/api/check`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ text, lang }),
         signal: controller.signal,
       })
       const data = await res.json()
@@ -58,7 +71,7 @@ export default function Check() {
     setError('')
   }
 
-  // Send the message to the vault page (built in Phase 5)
+  // Send the checked message to the vault
   function handleSave() {
     navigate('/vault', {
       state: {
@@ -67,9 +80,20 @@ export default function Check() {
     })
   }
 
-  // Pick Amharic or English from the AI answer
-  const explanation = lang === 'am' ? result?.explanation_am : result?.explanation_en
-  const steps = (lang === 'am' ? result?.next_steps_am : result?.next_steps_en) || []
+  // Offline: send the message to the vault without checking
+  function handleSaveOffline() {
+    navigate('/vault', { state: { prefill: { text } } })
+  }
+
+  // Oromo/Tigrinya → use the AI's local answer if it has one, otherwise Amharic
+  const pick = (am, en, local) => {
+    if (['om', 'ti'].includes(lang) && (Array.isArray(local) ? local.length : local)) return local
+    return lang === 'en' ? en : am
+  }
+  const explanation =
+    result && pick(result.explanation_am, result.explanation_en, result.explanation_local)
+  const steps =
+    (result && pick(result.next_steps_am, result.next_steps_en, result.next_steps_local)) || []
   const isUrgent = result && ['high', 'urgent'].includes(result.severity)
 
   return (
@@ -93,7 +117,7 @@ export default function Check() {
       <div className="flex gap-2">
         <button
           onClick={handleCheck}
-          disabled={!text.trim() || loading}
+          disabled={!text.trim() || loading || !online}
           className="flex-1 bg-purple-700 text-white font-semibold py-3 rounded-xl disabled:opacity-50"
         >
           {loading ? t('checking') : t('checkButton')}
@@ -105,6 +129,22 @@ export default function Check() {
           {t('clear')}
         </button>
       </div>
+
+      {/* Offline */}
+      {!online && (
+        <div className="bg-yellow-50 border border-yellow-300 text-yellow-900 rounded-xl p-4 text-sm">
+          <p className="font-semibold">📡 {t('offlineTitle')}</p>
+          <p className="mt-1">{t('offlineText')}</p>
+          {text.trim() && (
+            <button
+              onClick={handleSaveOffline}
+              className="mt-3 bg-purple-700 text-white font-semibold px-4 py-2 rounded-lg"
+            >
+              {t('saveForLater')}
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Error */}
       {error && (
@@ -138,6 +178,12 @@ export default function Check() {
             <p className="mt-1 text-xs text-gray-500">
               {t('confidence')}: {Math.round(result.confidence * 100)}%
             </p>
+            {result.language && (
+              <p className="text-xs text-gray-500">
+                {t('detectedLang')}: {t(`lang_${result.language}`)}
+                {['afaan_oromoo', 'tigrinya'].includes(result.language) && ` (${t('beta')})`}
+              </p>
+            )}
           </div>
 
           {steps.length > 0 && (

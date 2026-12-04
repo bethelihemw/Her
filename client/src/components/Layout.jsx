@@ -1,5 +1,5 @@
 import { Link, Outlet } from 'react-router-dom'
-import { useLang } from '../LanguageContext'
+import { useLang, LANGUAGES } from '../LanguageContext'
 import QuickExit from './QuickExit'
 
 export default function Layout() {
@@ -13,12 +13,15 @@ export default function Layout() {
             🛡️ GuardHer
           </Link>
           <div className="flex items-center gap-2">
-            <button
-              onClick={() => setLang(lang === 'am' ? 'en' : 'am')}
-              className="border border-purple-300 text-purple-700 px-3 py-1 rounded-full text-sm"
-            >
-              {lang === 'am' ? 'English' : 'አማርኛ'}
-            </button>
+            <select
+          value={lang}
+          onChange={(e) => setLang(e.target.value)}
+          className="border border-purple-300 text-purple-700 px-2 py-1 rounded-full text-sm bg-white"
+        >
+          {Object.entries(LANGUAGES).map(([code, name]) => (
+            <option key={code} value={code}>{name}</option>
+          ))}
+        </select>
             <QuickExit />
           </div>
         </div>
