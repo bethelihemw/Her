@@ -1,5 +1,56 @@
 @import "tailwindcss";
 
+/* GuardHer warm theme: soft cream, gentle terracotta, calm sage.
+   Chosen to feel safe and welcoming, never alarming. */
 @theme {
-  --font-sans: "Noto Sans Ethiopic", system-ui, sans-serif;
+  --font-sans: "Nunito", "Noto Sans Ethiopic", system-ui, sans-serif;
+
+  --color-cream: #fbf6f0;
+  --color-brand-50: #fdf5f1;
+  --color-brand-100: #fbeae3;
+  --color-brand-200: #f6d7cc;
+  --color-brand-300: #efbcab;
+  --color-brand-400: #e39a83;
+  --color-brand-500: #d27b62;
+  --color-brand-600: #c0634b;
+  --color-brand-700: #a64e3b;
+  --color-brand-800: #7f3d30;
+  --color-brand-900: #5a2d24;
+
+  --color-sage-50: #f3f7f2;
+  --color-sage-100: #e3ede0;
+  --color-sage-500: #6f9a70;
+  --color-sage-700: #4c7350;
+
+  --shadow-soft: 0 2px 14px rgb(120 72 52 / 0.08);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-stone-800);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Gentle entrance for pages and cards */
+@keyframes gh-fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.gh-fade { animation: gh-fade-up 0.35s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-fade { animation: none; }
+}
+
+/* Slow floating shapes on the welcome card */
+@keyframes gh-float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-8px, 10px); }
+}
+.gh-float { animation: gh-float 9s ease-in-out infinite; }
+.gh-float-slow { animation: gh-float 13s ease-in-out infinite reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-float, .gh-float-slow { animation: none; }
+  * { transition-duration: 0.01ms !important; }
 }

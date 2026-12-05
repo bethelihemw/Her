@@ -81,6 +81,10 @@ export const helpTexts = {
     confirmWipe: 'Delete ALL your evidence, your passcode AND all your conversations with professionals? The conversations will also be deleted for them. This cannot be undone.',
     confirmWipeLocked: 'Without your passcode, your conversations with professionals cannot be deleted. To delete them too, type your passcode above first. Delete only what is on this phone?',
     h_wipeFailed: 'Could not reach GuardHer to delete your conversations, so nothing was deleted. Check your internet and try again.',
+    nav_home: 'Home',
+    home_hello: 'Welcome. This is your safe space.',
+    home_notAlone: 'You are not alone, and none of this is your fault. Take your time — nothing happens without your choice.',
+    home_whatToDo: 'What would you like to do?',
   },
 
   am: {
@@ -161,6 +165,10 @@ export const helpTexts = {
     confirmWipe: 'ሁሉም ማስረጃዎ፣ የይለፍ ቃልዎ እና ከባለሙያዎች ጋር ያደረጓቸው ውይይቶች በሙሉ ይሰረዙ? ውይይቶቹ ለእነሱም ይሰረዛሉ። ይህ ሊመለስ አይችልም።',
     confirmWipeLocked: 'ያለ ይለፍ ቃልዎ ከባለሙያዎች ጋር ያደረጓቸው ውይይቶች ሊሰረዙ አይችሉም። እነሱንም ለመሰረዝ መጀመሪያ ከላይ የይለፍ ቃልዎን ይጻፉ። በዚህ ስልክ ያለው ብቻ ይሰረዝ?',
     h_wipeFailed: 'ውይይቶችዎን ለመሰረዝ GuardHerን ማግኘት አልተቻለም፤ ስለዚህ ምንም አልተሰረዘም። ኢንተርኔትዎን አረጋግጠው እንደገና ይሞክሩ።',
+    nav_home: 'መነሻ',
+    home_hello: 'እንኳን ደህና መጡ። ይህ የእርስዎ ደህንነቱ የተጠበቀ ቦታ ነው።',
+    home_notAlone: 'ብቻዎን አይደሉም፤ ይህ ሁሉ የእርስዎ ጥፋት አይደለም። ጊዜዎን ይውሰዱ — ያለ እርስዎ ፈቃድ ምንም ነገር አይደረግም።',
+    home_whatToDo: 'ምን ማድረግ ይፈልጋሉ?',
   },
 
   om: {
@@ -241,6 +249,10 @@ export const helpTexts = {
     confirmWipe: 'Ragaan keessan hundi, jechi icciitii keessanii fi haasaan ogeeyyii waliin qabdan hundi haqamuu? Haasaan isaaniifis ni haqama. Kun deebi’uu hin danda’u.',
     confirmWipeLocked: 'Jecha icciitii malee haasaan ogeeyyii waliin qabdan haqamuu hin danda’u. Isaanis haquuf jalqaba jecha icciitii keessan olitti barreessaa. Kan bilbila kana irra jiru qofa haquu?',
     h_wipeFailed: 'Haasaa keessan haquuf GuardHer argachuun hin danda’amne; kanaaf homtuu hin haqamne. Interneetii keessan mirkaneessaatii irra deebi’aa yaalaa.',
+    nav_home: 'Fuula jalqabaa',
+    home_hello: 'Baga nagaan dhuftan. Kun bakka nageenya keessanii ti.',
+    home_notAlone: 'Isin qofaa miti, kun hundi balleessa keessan miti. Yeroo keessan fudhadhaa — filannoo keessan malee homtuu hin raawwatamu.',
+    home_whatToDo: 'Maal gochuu barbaaddu?',
   },
 
   ti: {
@@ -321,5 +333,9 @@ export const helpTexts = {
     confirmWipe: 'ኩሉ ጭብጥኹም፡ ቃል-ምስጢርኩምን ምስ ሞያውያን ዝገበርኩምዎ ዕላላት ኩሎምን ይሰረዙ? ዕላላት ንዓኣቶም’ውን ክስረዙ እዮም። እዚ ክምለስ ኣይክእልን።',
     confirmWipeLocked: 'ብዘይ ቃል-ምስጢርኩም ምስ ሞያውያን ዝገበርኩምዎ ዕላላት ክስረዙ ኣይክእሉን። ንዓኣቶም’ውን ንምስራዝ ቅድም ኣብ ላዕሊ ቃል-ምስጢርኩም ጽሓፉ። ኣብዚ ስልኪ ዘሎ ጥራይ ይሰረዝ?',
     h_wipeFailed: 'ዕላላትኩም ንምስራዝ GuardHer ክርከብ ኣይከኣለን፤ ስለዚ ዋላ ሓንቲ ኣይተሰረዘን። ኢንተርነትኩም ኣረጋጊጽኩም ደጊምኩም ፈትኑ።',
+    nav_home: 'መበገሲ',
+    home_hello: 'እንቋዕ ብደሓን መጻእኩም። እዚ ውሑስ ቦታኹም እዩ።',
+    home_notAlone: 'ንበይንኹም ኣይኮንኩምን፤ እዚ ኩሉ ጌጋኹም ኣይኮነን። ግዜኹም ውሰዱ — ብዘይ ናይ ባዕልኹም ምርጫ ዋላ ሓንቲ ኣይግበርን።',
+    home_whatToDo: 'እንታይ ክትገብሩ ትደልዩ?',
   },
 }

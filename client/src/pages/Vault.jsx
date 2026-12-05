@@ -8,7 +8,7 @@ import EvidenceCard from '../components/EvidenceCard'
 import EvidenceReport from '../components/EvidenceReport'
 import { useVaultSession } from '../VaultSession'
 const input =
-  'w-full rounded-xl border border-purple-200 p-3 bg-white focus:outline-none focus:ring-2 focus:ring-purple-400'
+  'w-full rounded-2xl border border-brand-100 p-3 bg-white focus:outline-none focus:ring-2 focus:ring-brand-300'
 
 export default function Vault() {
   const { t } = useLang()
@@ -135,7 +135,7 @@ export default function Vault() {
 
   if (status === 'unsupported') {
     return (
-      <p className="bg-yellow-50 border border-yellow-300 rounded-xl p-4 text-sm">
+      <p className="bg-amber-50 border border-amber-300 rounded-2xl p-4 text-sm">
         {t('unsupported')}
       </p>
     )
@@ -146,10 +146,10 @@ export default function Vault() {
     const isSetup = status === 'setup'
     return (
       <form onSubmit={isSetup ? handleSetup : handleUnlock} className="space-y-4">
-        <h1 className="text-2xl font-bold text-purple-800">{t('vaultTitle')}</h1>
-        <p className="text-sm text-gray-600">{t('vaultIntro')}</p>
+        <h1 className="text-2xl font-extrabold text-brand-900">{t('vaultTitle')}</h1>
+        <p className="text-sm text-stone-600">{t('vaultIntro')}</p>
         <h2 className="font-semibold">{isSetup ? t('createPass') : t('unlockTitle')}</h2>
-        {isSetup && <p className="text-xs text-gray-500">{t('createPassHelp')}</p>}
+        {isSetup && <p className="text-xs text-stone-500">{t('createPassHelp')}</p>}
 
         <input
           type="password"
@@ -169,17 +169,17 @@ export default function Vault() {
           />
         )}
 
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-sm text-rose-600">{error}</p>}
 
         <button
           disabled={busy || !pass}
-          className="w-full bg-purple-700 text-white font-semibold py-3 rounded-xl disabled:opacity-50"
+          className="w-full bg-brand-700 text-white font-semibold py-3 rounded-2xl disabled:opacity-50"
         >
           {busy ? '...' : isSetup ? t('createVault') : t('unlock')}
         </button>
 
         {!isSetup && (
-          <button type="button" onClick={handleWipe} className="w-full text-sm text-red-600">
+          <button type="button" onClick={handleWipe} className="w-full text-sm text-rose-600">
             {t('wipeAll')}
           </button>
         )}
@@ -193,8 +193,8 @@ export default function Vault() {
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-purple-800">{t('vaultTitle')}</h1>
-        <button onClick={handleLock} className="text-sm border border-purple-300 text-purple-700 px-3 py-1 rounded-full">
+        <h1 className="text-2xl font-extrabold text-brand-900">{t('vaultTitle')}</h1>
+        <button onClick={handleLock} className="text-sm border border-brand-300 text-brand-700 px-3 py-1 rounded-full">
           {t('lock')}
         </button>
       </div>
@@ -209,7 +209,7 @@ export default function Vault() {
       ) : (
         <button
           onClick={() => setShowAdd(true)}
-          className="w-full bg-purple-700 text-white font-semibold py-3 rounded-xl"
+          className="w-full bg-brand-700 text-white font-semibold py-3 rounded-2xl"
         >
           {t('addEvidence')}
         </button>
@@ -217,21 +217,21 @@ export default function Vault() {
       {items.length > 0 && !showAdd && (
   <button
     onClick={() => setShowReport(true)}
-    className="w-full border-2 border-purple-700 text-purple-700 font-semibold py-3 rounded-xl"
+    className="w-full border-2 border-brand-700 text-brand-700 font-semibold py-3 rounded-2xl"
   >
     {t('exportReport')}
   </button>
 )}
 
       {items.length === 0 && !showAdd && (
-        <p className="text-center text-gray-500 text-sm">{t('noEvidence')}</p>
+        <p className="text-center text-stone-500 text-sm">{t('noEvidence')}</p>
       )}
 
       {items.map((item) => (
         <EvidenceCard key={item.id} item={item} onDelete={handleDelete} />
       ))}
 
-      <button onClick={handleWipe} className="w-full text-sm text-red-600 pt-4">
+      <button onClick={handleWipe} className="w-full text-sm text-rose-600 pt-4">
         {t('wipeAll')}
       </button>
     </div>

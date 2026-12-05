@@ -11,6 +11,8 @@ export function quickExit() {
   window.location.replace(SAFE_URL)
 }
 
+// Calm dark pill instead of bright red: easy to find for her,
+// but it doesn't draw the eye of someone looking over her shoulder.
 export default function QuickExit() {
   const { t } = useLang()
 
@@ -25,7 +27,7 @@ export default function QuickExit() {
   return (
     <button
       onClick={quickExit}
-      className="bg-red-600 text-white font-bold px-4 py-2 rounded-full shadow active:scale-95"
+      className="bg-stone-800 text-white font-semibold text-sm px-3.5 py-2 rounded-full shadow-soft active:scale-95 transition whitespace-nowrap"
     >
       ✕ {t('quickExit')}
     </button>

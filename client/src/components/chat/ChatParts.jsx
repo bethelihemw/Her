@@ -27,17 +27,17 @@ export function MessageList({ messages, evidence, me, otherReadAt, otherTyping, 
 
         return (
           <div key={m.id}>
-            {showDay && <p className="text-center text-xs text-gray-400 my-3">{day}</p>}
+            {showDay && <p className="text-center text-xs text-stone-400 my-3">{day}</p>}
 
             {m.type === 'system' ? (
-              <p className="text-center text-xs text-gray-500 bg-gray-100 rounded-full px-3 py-1 w-fit mx-auto">
+              <p className="text-center text-xs text-stone-500 bg-stone-100 rounded-full px-3 py-1 w-fit mx-auto">
                 {t(`sys_${m.text}`)}
               </p>
             ) : (
               <div className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
                 <div
-                  className={`max-w-[80%] rounded-2xl px-3 py-2 shadow-sm ${
-                    mine ? 'bg-purple-700 text-white rounded-br-sm' : 'bg-white text-gray-900 rounded-bl-sm'
+                  className={`max-w-[80%] rounded-2xl px-3 py-2 shadow-soft ${
+                    mine ? 'bg-brand-700 text-white rounded-br-sm' : 'bg-white text-stone-900 rounded-bl-sm'
                   }`}
                 >
                   {m.type === 'evidence' ? (
@@ -45,7 +45,7 @@ export function MessageList({ messages, evidence, me, otherReadAt, otherTyping, 
                   ) : (
                     <p className="whitespace-pre-wrap break-words">{m.text}</p>
                   )}
-                  <p className={`text-[11px] mt-1 text-right ${mine ? 'text-purple-200' : 'text-gray-400'}`}>
+                  <p className={`text-[11px] mt-1 text-right ${mine ? 'text-brand-200' : 'text-stone-400'}`}>
                     {timeOf(m.at, lang)}
                     {mine && <span className="ml-1">{read ? '✓✓' : '✓'}</span>}
                   </p>
@@ -56,7 +56,7 @@ export function MessageList({ messages, evidence, me, otherReadAt, otherTyping, 
         )
       })}
 
-      {otherTyping && <p className="text-sm text-gray-500 italic">{t('h_typing')}</p>}
+      {otherTyping && <p className="text-sm text-stone-500 italic">{t('h_typing')}</p>}
       <div ref={bottom} />
     </div>
   )
@@ -77,7 +77,7 @@ function EvidenceBubble({ meta, mine, onView }) {
       <p className="text-xs opacity-80">{meta.hashOk ? `🔏 ${t('h_fingerprintOk')}` : `⚠️ ${t('h_fingerprintBad')}`}</p>
       <button
         onClick={() => onView(meta.id)}
-        className={`text-xs underline ${mine ? 'text-white' : 'text-purple-700'}`}
+        className={`text-xs underline ${mine ? 'text-white' : 'text-brand-700'}`}
       >
         {t('h_view')}
       </button>
@@ -109,7 +109,7 @@ export function Composer({ onSend, onTyping, disabled, extra }) {
 
   return (
     <form onSubmit={submit} className="space-y-1">
-      {error && <p className="text-xs text-red-600">{error}</p>}
+      {error && <p className="text-xs text-rose-600">{error}</p>}
       <div className="flex gap-2 items-end">
         {extra}
         <textarea
@@ -124,11 +124,11 @@ export function Composer({ onSend, onTyping, disabled, extra }) {
           disabled={disabled}
           rows={1}
           placeholder={t('h_messagePlaceholder')}
-          className="flex-1 resize-none rounded-2xl border border-purple-200 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-purple-400 disabled:bg-gray-100"
+          className="flex-1 resize-none rounded-2xl border border-brand-100 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand-300 disabled:bg-stone-100"
         />
         <button
           disabled={disabled || busy || !text.trim()}
-          className="bg-purple-700 text-white rounded-full w-11 h-11 shrink-0 font-bold disabled:opacity-40"
+          className="bg-brand-700 text-white rounded-full w-11 h-11 shrink-0 font-bold disabled:opacity-40"
           aria-label={t('h_sendMsg')}
         >
           ➤
@@ -151,22 +151,22 @@ export function EvidenceViewer({ evidenceId, load, onClose }) {
 
   return (
     <Modal onClose={onClose}>
-      {error && <p className="text-red-600 text-sm">{t('errorGeneric')}</p>}
-      {!item && !error && <p className="text-gray-500 text-sm">...</p>}
+      {error && <p className="text-rose-600 text-sm">{t('errorGeneric')}</p>}
+      {!item && !error && <p className="text-stone-500 text-sm">...</p>}
       {item && (
         <div className="space-y-2 text-sm">
-          <p className="font-semibold text-purple-700">
+          <p className="font-semibold text-brand-700">
             {item.platform}
             {item.category ? ` · ${t(`cat_${item.category}`)}` : ''}
           </p>
           {item.type === 'text' ? (
-            <p className="whitespace-pre-wrap bg-gray-50 border rounded-lg p-2">{item.text}</p>
+            <p className="whitespace-pre-wrap bg-stone-50 border rounded-xl p-2">{item.text}</p>
           ) : (
-            <img src={item.image} alt="" className="w-full rounded-lg border" />
+            <img src={item.image} alt="" className="w-full rounded-xl border" />
           )}
-          {item.sender && <p className="text-gray-600">👤 {item.sender}</p>}
-          {item.note && <p className="text-gray-600">📝 {item.note}</p>}
-          <div className="text-xs text-gray-500 space-y-0.5">
+          {item.sender && <p className="text-stone-600">👤 {item.sender}</p>}
+          {item.note && <p className="text-stone-600">📝 {item.note}</p>}
+          <div className="text-xs text-stone-500 space-y-0.5">
             {item.incidentDate && <p>📅 {item.incidentDate}</p>}
             <p>
               {t('h_sharedOn')}: {new Date(item.sharedAt).toLocaleString(lang === 'am' ? 'am-ET' : 'en-GB')}
@@ -189,7 +189,7 @@ export function Modal({ children, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         {children}
-        <button onClick={onClose} className="w-full py-2 rounded-xl border border-gray-300 text-gray-700">
+        <button onClick={onClose} className="w-full py-2 rounded-2xl border border-stone-300 text-stone-700">
           {t('close')}
         </button>
       </div>

@@ -772,12 +772,12 @@ export default function FakeAccountDetector({
 }
 
 const CSS = `
-.fad{--p:#805AD5;--dp:#553C9A;--lav:#F3E8FF;--tx:#25223A;--card:#fff;--bd:#E4DDF3;--pk:#F3A6C8;--ok:#16A37A;--wn:#E9A23B;--bad:#D14B6A;color:var(--tx);font:15px/1.55 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:16px}
+.fad{--p:#A64E3B;--dp:#7F3D30;--lav:#FBEAE3;--tx:#3B2A25;--card:#fff;--bd:#F0DDD4;--pk:#EFBCAB;--ok:#16A37A;--wn:#E9A23B;--bad:#D14B6A;color:var(--tx);font:15px/1.55 "Nunito","Noto Sans Ethiopic",system-ui,sans-serif;max-width:900px;margin:0 auto;padding:16px}
 .fad *{box-sizing:border-box}.fad h2,.fad h3{margin:0 0 .5rem}.muted{opacity:.8;margin-top:0}
-.fad .card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px rgba(85,60,154,.07)}
+.fad .card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 2px 14px rgba(120,72,52,.08)}
 .fad .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.fad .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 .fad label{display:block;font-size:13px;font-weight:600}.fad .chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0}
-.fad input:not([type=checkbox]),.fad select,.fad textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;font:inherit;margin:4px 0 10px;background:#FAF9FD;color:var(--tx)}
+.fad input:not([type=checkbox]),.fad select,.fad textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;font:inherit;margin:4px 0 10px;background:#FFFCFA;color:var(--tx)}
 .fad .btn{background:var(--p);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}.fad .btn.sec{background:var(--lav);color:var(--dp)}.fad .btn:disabled{opacity:.6;cursor:default}
 .fad .pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--lav);color:var(--dp)}
 .fad .low{background:#D6F5EA;color:#0B6B4E}.fad .med{background:#FCEBCB;color:#8A5A0B}.fad .high{background:#FBD5DF;color:#9B2243}

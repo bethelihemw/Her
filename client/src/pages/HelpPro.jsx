@@ -9,7 +9,7 @@ import ProAvatar, { TYPE_ICON } from '../components/chat/ProAvatar'
 
 const MAX_NOTE = 1000
 const input =
-  'w-full rounded-xl border border-purple-200 p-3 bg-white focus:outline-none focus:ring-2 focus:ring-purple-400'
+  'w-full rounded-2xl border border-brand-100 p-3 bg-white focus:outline-none focus:ring-2 focus:ring-brand-300'
 
 export default function HelpPro() {
   return (
@@ -86,56 +86,56 @@ function ProProfile() {
     }
   }
 
-  if (pro === undefined || existing === undefined) return error ? <p className="text-sm text-red-600">{error}</p> : null
-  if (pro === null) return <p className="text-gray-500">{t('h_noMatch')}</p>
+  if (pro === undefined || existing === undefined) return error ? <p className="text-sm text-rose-600">{error}</p> : null
+  if (pro === null) return <p className="text-stone-500">{t('h_noMatch')}</p>
 
   return (
     <div className="space-y-4">
-      <Link to="/help" className="text-sm text-purple-700">
+      <Link to="/help" className="text-sm text-brand-700">
         ← {t('h_back')}
       </Link>
 
-      <div className="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+      <div className="bg-white rounded-2xl p-4 shadow-soft space-y-3">
         <div className="flex gap-3 items-center">
           <ProAvatar pro={pro} size="w-16 h-16 text-xl" />
           <div>
-            <h1 className="text-xl font-bold text-gray-900">{pro.name}</h1>
-            <p className="text-sm text-purple-700">
+            <h1 className="text-xl font-bold text-stone-900">{pro.name}</h1>
+            <p className="text-sm text-brand-700">
               {TYPE_ICON[pro.type]} {t(`type_${pro.type}`)}
             </p>
-            <p className={`text-xs ${pro.online ? 'text-green-700' : 'text-gray-400'}`}>
+            <p className={`text-xs ${pro.online ? 'text-green-700' : 'text-stone-400'}`}>
               {pro.online ? t('h_online') : t('h_offline')}
             </p>
           </div>
         </div>
-        <p className="text-sm text-gray-700">{pro.bio}</p>
+        <p className="text-sm text-stone-700">{pro.bio}</p>
         <dl className="text-sm grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
-          <dt className="text-gray-500">🏢</dt>
+          <dt className="text-stone-500">🏢</dt>
           <dd>{pro.organization}</dd>
-          <dt className="text-gray-500">📍</dt>
+          <dt className="text-stone-500">📍</dt>
           <dd>{pro.region}</dd>
-          <dt className="text-gray-500">🗣️</dt>
+          <dt className="text-stone-500">🗣️</dt>
           <dd>{pro.languages.map((l) => LANGUAGES[l]).join(' · ')}</dd>
-          <dt className="text-gray-500">🕒</dt>
+          <dt className="text-stone-500">🕒</dt>
           <dd>{pro.hours}</dd>
         </dl>
       </div>
 
       {existing ? (
-        <div className="bg-white rounded-2xl p-4 shadow-sm space-y-3">
-          <p className="text-sm text-gray-700">{t('h_continueTitle').replace('{name}', pro.name)}</p>
+        <div className="bg-white rounded-2xl p-4 shadow-soft space-y-3">
+          <p className="text-sm text-stone-700">{t('h_continueTitle').replace('{name}', pro.name)}</p>
           <button
             onClick={() => navigate(`/help/chat/${existing.caseId}`)}
-            className="w-full bg-purple-700 text-white font-semibold py-3 rounded-xl"
+            className="w-full bg-brand-700 text-white font-semibold py-3 rounded-2xl"
           >
             💬 {t('h_continue')}
           </button>
         </div>
       ) : (
-      <form onSubmit={handleSend} className="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+      <form onSubmit={handleSend} className="bg-white rounded-2xl p-4 shadow-soft space-y-3">
         <h2 className="font-semibold">{t('h_requestTitle')}</h2>
-        {hadClosed && <p className="text-xs text-gray-500">{t('h_previousClosed')}</p>}
-        <label className="block text-sm text-gray-700">
+        {hadClosed && <p className="text-xs text-stone-500">{t('h_previousClosed')}</p>}
+        <label className="block text-sm text-stone-700">
           {t('h_noteLabel')}
           <textarea
             value={note}
@@ -145,17 +145,17 @@ function ProProfile() {
             className={input}
           />
         </label>
-        <label className="block text-sm text-gray-700">
+        <label className="block text-sm text-stone-700">
           {t('h_aliasLabel')}
           <input value={alias} onChange={(e) => setAlias(e.target.value.slice(0, 40))} placeholder={t('h_aliasPlaceholder')} className={input} />
         </label>
 
-        <p className="text-xs text-gray-500 bg-purple-50 rounded-lg p-2">🔐 {t('h_privacy')}</p>
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        <p className="text-xs text-stone-500 bg-brand-50 rounded-xl p-2">🔐 {t('h_privacy')}</p>
+        {error && <p className="text-sm text-rose-600">{error}</p>}
 
         <button
           disabled={!note.trim() || busy}
-          className="w-full bg-purple-700 text-white font-semibold py-3 rounded-xl disabled:opacity-50"
+          className="w-full bg-brand-700 text-white font-semibold py-3 rounded-2xl disabled:opacity-50"
         >
           {busy ? t('h_sending') : t('h_sendRequest')}
         </button>

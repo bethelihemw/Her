@@ -17,21 +17,21 @@ export default function Takedown() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold text-purple-800">{t('takedownTitle')}</h1>
-        <p className="text-sm text-gray-600 mt-1">{t('takedownIntro')}</p>
+        <h1 className="text-2xl font-extrabold text-brand-900">{t('takedownTitle')}</h1>
+        <p className="text-sm text-stone-600 mt-1">{t('takedownIntro')}</p>
       </div>
 
       {/* Save evidence first */}
-      <div className="bg-yellow-50 border border-yellow-300 rounded-xl p-4">
-        <p className="font-semibold text-yellow-900">{t('beforeTitle')}</p>
-        <p className="text-sm text-yellow-900 mt-1">{t('beforeText')}</p>
-        <Link to="/vault" className="inline-block mt-3 bg-purple-700 text-white text-sm font-semibold px-4 py-2 rounded-lg">
+      <div className="bg-amber-50 border border-amber-300 rounded-2xl p-4">
+        <p className="font-semibold text-amber-900">{t('beforeTitle')}</p>
+        <p className="text-sm text-amber-900 mt-1">{t('beforeText')}</p>
+        <Link to="/vault" className="inline-block mt-3 bg-brand-700 text-white text-sm font-semibold px-4 py-2 rounded-xl">
           {t('openVault')}
         </Link>
       </div>
-            <div className="bg-blue-50 border border-blue-300 rounded-xl p-4">
-        <p className="font-semibold text-blue-900">{t('blockTipTitle')}</p>
-        <p className="text-sm text-blue-900 mt-1">{t('blockTipText')}</p>
+            <div className="bg-teal-50 border border-teal-300 rounded-2xl p-4">
+        <p className="font-semibold text-teal-900">{t('blockTipTitle')}</p>
+        <p className="text-sm text-teal-900 mt-1">{t('blockTipText')}</p>
       </div>
 
       {/* Choose platform */}
@@ -40,8 +40,8 @@ export default function Takedown() {
           <button
             key={name}
             onClick={() => setPlatform(name)}
-            className={`rounded-xl p-3 text-center border-2 ${
-              platform === name ? 'border-purple-700 bg-purple-100' : 'border-transparent bg-white shadow-sm'
+            className={`rounded-2xl p-3 text-center border-2 ${
+              platform === name ? 'border-brand-700 bg-brand-100' : 'border-transparent bg-white shadow-soft'
             }`}
           >
             <div className="text-2xl">{p.icon}</div>
@@ -52,27 +52,27 @@ export default function Takedown() {
 
       {/* Steps */}
       {platform && (
-        <div className="bg-white rounded-xl p-4 shadow-sm">
-          <h2 className="font-semibold text-gray-900 mb-2">
+        <div className="bg-white rounded-2xl p-4 shadow-soft">
+          <h2 className="font-semibold text-stone-900 mb-2">
             {t('stepsFor')} {platform}
           </h2>
-          <ol className="list-decimal list-inside space-y-2 text-gray-700">
+          <ol className="list-decimal list-inside space-y-2 text-stone-700">
             {steps.map((s, i) => <li key={i}>{s}</li>)}
           </ol>
         </div>
       )}
 
       {/* Intimate images */}
-      <div className="bg-purple-100 rounded-xl p-4">
-        <p className="font-semibold text-purple-900">{t('nciiTitle')}</p>
-        <p className="text-sm text-purple-900 mt-1">{t('nciiText')}</p>
+      <div className="bg-brand-100 rounded-2xl p-4">
+        <p className="font-semibold text-brand-900">{t('nciiTitle')}</p>
+        <p className="text-sm text-brand-900 mt-1">{t('nciiText')}</p>
         <div className="flex gap-2 mt-3">
           <a href="https://stopncii.org" target="_blank" rel="noreferrer"
-             className="flex-1 bg-purple-700 text-white text-center text-sm font-semibold py-2 rounded-lg">
+             className="flex-1 bg-brand-700 text-white text-center text-sm font-semibold py-2 rounded-xl">
             StopNCII.org
           </a>
           <a href="https://takeitdown.ncmec.org" target="_blank" rel="noreferrer"
-             className="flex-1 border-2 border-purple-700 text-purple-700 text-center text-sm font-semibold py-2 rounded-lg">
+             className="flex-1 border-2 border-brand-700 text-brand-700 text-center text-sm font-semibold py-2 rounded-xl">
             Take It Down
           </a>
         </div>
@@ -80,16 +80,16 @@ export default function Takedown() {
 
       {/* Escalation */}
       <div>
-        <h2 className="font-semibold text-gray-900 mb-2">{t('escalateTitle')}</h2>
+        <h2 className="font-semibold text-stone-900 mb-2">{t('escalateTitle')}</h2>
         <div className="space-y-2">
           {CONTACTS.map((c) => (
-            <a key={c.tel} href={`tel:${c.tel}`} className="flex items-center gap-3 bg-white rounded-xl p-4 shadow-sm">
+            <a key={c.tel} href={`tel:${c.tel}`} className="flex items-center gap-3 bg-white rounded-2xl p-4 shadow-soft">
               <span className="text-3xl">{c.icon}</span>
               <div className="flex-1">
                 <p className="font-semibold">{t(c.name)}</p>
-                <p className="text-xs text-gray-600">{t(c.desc)}</p>
+                <p className="text-xs text-stone-600">{t(c.desc)}</p>
               </div>
-              <span className="text-purple-700 font-bold text-sm">{c.label}</span>
+              <span className="text-brand-700 font-bold text-sm">{c.label}</span>
             </a>
           ))}
         </div>

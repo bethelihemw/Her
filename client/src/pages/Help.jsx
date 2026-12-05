@@ -67,21 +67,21 @@ function HelpHome() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold text-purple-800">{t('helpTitle')}</h1>
-        <p className="text-sm text-gray-600 mt-1">{t('h_intro')}</p>
+        <h1 className="text-2xl font-extrabold text-brand-900">{t('helpTitle')}</h1>
+        <p className="text-sm text-stone-600 mt-1">{t('h_intro')}</p>
       </div>
 
       {/* Her conversations */}
       {chats?.length > 0 && (
         <section className="space-y-2">
-          <h2 className="font-semibold text-gray-800">{t('h_myChats')}</h2>
+          <h2 className="font-semibold text-stone-800">{t('h_myChats')}</h2>
           {chats.map((c) =>
             c.gone ? (
-              <div key={c.caseId} className="bg-white rounded-xl p-3 shadow-sm flex justify-between items-center text-sm">
-                <span className="text-gray-500">
+              <div key={c.caseId} className="bg-white rounded-2xl p-3 shadow-soft flex justify-between items-center text-sm">
+                <span className="text-stone-500">
                   {c.proName} · {t('h_chatGone')}
                 </span>
-                <button onClick={() => forget(c.caseId)} className="text-red-600">
+                <button onClick={() => forget(c.caseId)} className="text-rose-600">
                   {t('h_remove')}
                 </button>
               </div>
@@ -89,7 +89,7 @@ function HelpHome() {
               <Link
                 key={c.caseId}
                 to={`/help/chat/${c.caseId}`}
-                className="bg-white rounded-xl p-3 shadow-sm flex items-center gap-3 active:scale-[0.98] transition"
+                className="bg-white rounded-2xl p-3 shadow-soft flex items-center gap-3 active:scale-[0.98] transition"
               >
                 {c.case?.pro ? <ProAvatar pro={c.case.pro} size="w-10 h-10 text-sm" /> : <span className="text-2xl">💬</span>}
                 <div className="flex-1 min-w-0">
@@ -97,10 +97,10 @@ function HelpHome() {
                     <span className="font-semibold truncate">{c.proName}</span>
                     {c.case && <StatusBadge status={c.case.status} />}
                   </div>
-                  <p className="text-sm text-gray-500 truncate">{lastText(c.last, t)}</p>
+                  <p className="text-sm text-stone-500 truncate">{lastText(c.last, t)}</p>
                 </div>
                 {c.unread > 0 && (
-                  <span className="bg-purple-700 text-white text-xs font-bold rounded-full min-w-6 h-6 px-2 flex items-center justify-center">
+                  <span className="bg-brand-700 text-white text-xs font-bold rounded-full min-w-6 h-6 px-2 flex items-center justify-center">
                     {c.unread}
                   </span>
                 )}
@@ -112,7 +112,7 @@ function HelpHome() {
 
       {/* Directory */}
       <section className="space-y-3">
-        <h2 className="font-semibold text-gray-800">{t('h_findPro')}</h2>
+        <h2 className="font-semibold text-stone-800">{t('h_findPro')}</h2>
 
         <div className="flex gap-2 overflow-x-auto pb-1">
           {['all', ...TYPES].map((k) => (
@@ -120,7 +120,7 @@ function HelpHome() {
               key={k}
               onClick={() => setType(k)}
               className={`shrink-0 px-3 py-1.5 rounded-full text-sm border ${
-                type === k ? 'bg-purple-700 text-white border-purple-700' : 'bg-white border-purple-200 text-purple-700'
+                type === k ? 'bg-brand-700 text-white border-brand-700' : 'bg-white border-brand-100 text-brand-700'
               }`}
             >
               {k === 'all' ? t('h_allTypes') : `${TYPE_ICON[k]} ${t(`type_${k}`)}`}
@@ -131,7 +131,7 @@ function HelpHome() {
         <select
           value={language}
           onChange={(e) => setLanguage(e.target.value)}
-          className="w-full rounded-xl border border-purple-200 p-2 bg-white text-sm"
+          className="w-full rounded-2xl border border-brand-100 p-2 bg-white text-sm"
         >
           <option value="all">{t('h_allLanguages')}</option>
           {Object.entries(LANGUAGES).map(([code, name]) => (
@@ -141,25 +141,25 @@ function HelpHome() {
           ))}
         </select>
 
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        {pros && shown.length === 0 && <p className="text-sm text-gray-500 text-center">{t('h_noMatch')}</p>}
+        {error && <p className="text-sm text-rose-600">{error}</p>}
+        {pros && shown.length === 0 && <p className="text-sm text-stone-500 text-center">{t('h_noMatch')}</p>}
 
         {shown.map((p) => (
           <Link
             key={p.id}
             to={`/help/pro/${p.id}`}
-            className="bg-white rounded-xl p-4 shadow-sm flex gap-3 active:scale-[0.98] transition"
+            className="bg-white rounded-2xl p-4 shadow-soft flex gap-3 active:scale-[0.98] transition"
           >
             <ProAvatar pro={p} />
             <div className="min-w-0">
-              <p className="font-semibold text-gray-900">{p.name}</p>
-              <p className="text-sm text-purple-700">
+              <p className="font-semibold text-stone-900">{p.name}</p>
+              <p className="text-sm text-brand-700">
                 {TYPE_ICON[p.type]} {t(`type_${p.type}`)} · {p.region}
               </p>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-stone-500 mt-1">
                 {p.languages.map((l) => LANGUAGES[l]).join(' · ')}
               </p>
-              <p className={`text-xs mt-1 ${p.online ? 'text-green-700' : 'text-gray-400'}`}>
+              <p className={`text-xs mt-1 ${p.online ? 'text-green-700' : 'text-stone-400'}`}>
                 {p.online ? t('h_online') : t('h_offline')}
               </p>
             </div>
@@ -173,9 +173,9 @@ function HelpHome() {
 export function StatusBadge({ status }) {
   const { t } = useLang()
   const style = {
-    new: 'bg-yellow-100 text-yellow-800',
+    new: 'bg-amber-100 text-amber-800',
     active: 'bg-green-100 text-green-800',
-    closed: 'bg-gray-100 text-gray-600',
+    closed: 'bg-stone-100 text-stone-600',
   }[status]
   return <span className={`shrink-0 text-xs px-2 py-0.5 rounded-full ${style}`}>{t(`h_status_${status}`)}</span>
 }

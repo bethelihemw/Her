@@ -52,34 +52,45 @@ export default function Calculator({ onUnlock }) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-900 flex flex-col justify-end p-4 max-w-md mx-auto">
-      <div className="text-right text-white text-5xl font-light p-4 mb-4 break-all min-h-[5rem]">
-        {expr || '0'}
-      </div>
+    // Covers the whole window (no page colour can show around it)
+    <div className="fixed inset-0 overflow-y-auto bg-gray-900">
+      {/* Centred both ways on every screen, like a normal calculator app */}
+      <div className="min-h-full flex items-center justify-center p-4">
+      <div className="w-full max-w-[20rem] sm:max-w-[22rem] sm:bg-gray-800/60 sm:rounded-[2rem] sm:p-5 sm:shadow-2xl">
+        <div
+          className={`text-right text-white font-light px-2 pb-4 min-h-[5rem] flex items-end justify-end break-all leading-none ${
+            (expr || '0').length > 14 ? 'text-3xl' : (expr || '0').length > 9 ? 'text-4xl' : 'text-6xl'
+          }`}
+        >
+          {expr || '0'}
+        </div>
 
-      <div className="grid grid-cols-4 gap-3">
-        {KEYS.map((k) => (
-          <button
-            key={k}
-            onClick={() => press(k)}
-            className={`h-16 rounded-2xl text-2xl active:scale-95 transition
-              ${k === '0' ? 'col-span-2' : ''}
-              ${['÷', '×', '−', '+', '='].includes(k) ? 'bg-orange-500 text-white'
-                : ['C', '⌫'].includes(k) ? 'bg-gray-400 text-gray-900'
-                : 'bg-gray-700 text-white'}`}
-          >
-            {k}
-          </button>
-        ))}
+        <div className="grid grid-cols-4 gap-3">
+          {KEYS.map((k) => (
+            <button
+              key={k}
+              onClick={() => press(k)}
+              className={`rounded-2xl text-2xl font-medium active:scale-95 active:brightness-125 transition select-none
+                ${k === '0' ? 'col-span-2' : ''}
+                ${k === '=' ? 'row-span-2' : 'h-14 sm:h-16'}
+                ${['÷', '×', '−', '+', '='].includes(k) ? 'bg-orange-500 text-white'
+                  : ['C', '⌫'].includes(k) ? 'bg-gray-400 text-gray-900'
+                  : 'bg-gray-700 text-white'}`}
+            >
+              {k}
+            </button>
+          ))}
+        </div>
+      </div>
       </div>
 
       {/* First-time explanation */}
       {showIntro && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-6">
-          <div className="bg-white rounded-2xl p-6 max-w-sm space-y-3">
-            <h2 className="text-xl font-bold text-purple-800">🛡️ {t('introTitle')}</h2>
+          <div className="bg-cream rounded-3xl p-6 max-w-sm space-y-3 shadow-2xl gh-fade">
+            <h2 className="text-xl font-bold text-brand-800">🛡️ {t('introTitle')}</h2>
             <p className="text-gray-700">{t('introText')}</p>
-            <button onClick={closeIntro} className="w-full bg-purple-700 text-white font-semibold py-3 rounded-xl">
+            <button onClick={closeIntro} className="w-full bg-brand-700 text-white font-semibold py-3 rounded-2xl">
               {t('introOk')}
             </button>
           </div>

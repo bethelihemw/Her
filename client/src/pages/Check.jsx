@@ -10,9 +10,9 @@ const MAX = 2000
 // Colour of the result card for each severity
 const severityStyle = {
   low: 'bg-green-50 border-green-300 text-green-800',
-  medium: 'bg-yellow-50 border-yellow-300 text-yellow-800',
+  medium: 'bg-amber-50 border-amber-300 text-amber-800',
   high: 'bg-orange-50 border-orange-300 text-orange-800',
-  urgent: 'bg-red-50 border-red-400 text-red-800',
+  urgent: 'bg-rose-50 border-rose-400 text-rose-800',
 }
 
 export default function Check() {
@@ -98,8 +98,8 @@ export default function Check() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold text-purple-800">{t('checkTitle')}</h1>
-      <p className="text-sm text-gray-600">{t('checkIntro')}</p>
+      <h1 className="text-2xl font-extrabold text-brand-900">{t('checkTitle')}</h1>
+      <p className="text-sm text-stone-600">{t('checkIntro')}</p>
 
       {/* Input box */}
       <div>
@@ -108,9 +108,9 @@ export default function Check() {
           onChange={(e) => setText(e.target.value.slice(0, MAX))}
           placeholder={t('placeholder')}
           rows={5}
-          className="w-full rounded-xl border border-purple-200 p-3 focus:outline-none focus:ring-2 focus:ring-purple-400 bg-white"
+          className="w-full rounded-2xl border border-brand-100 p-3 focus:outline-none focus:ring-2 focus:ring-brand-300 bg-white"
         />
-        <p className="text-right text-xs text-gray-400">{text.length}/{MAX}</p>
+        <p className="text-right text-xs text-stone-400">{text.length}/{MAX}</p>
       </div>
 
       {/* Buttons */}
@@ -118,13 +118,13 @@ export default function Check() {
         <button
           onClick={handleCheck}
           disabled={!text.trim() || loading || !online}
-          className="flex-1 bg-purple-700 text-white font-semibold py-3 rounded-xl disabled:opacity-50"
+          className="flex-1 bg-brand-700 text-white font-semibold py-3 rounded-2xl disabled:opacity-50"
         >
           {loading ? t('checking') : t('checkButton')}
         </button>
         <button
           onClick={handleClear}
-          className="px-4 py-3 rounded-xl border border-gray-300 text-gray-700"
+          className="px-4 py-3 rounded-2xl border border-stone-300 text-stone-700"
         >
           {t('clear')}
         </button>
@@ -132,13 +132,13 @@ export default function Check() {
 
       {/* Offline */}
       {!online && (
-        <div className="bg-yellow-50 border border-yellow-300 text-yellow-900 rounded-xl p-4 text-sm">
+        <div className="bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-4 text-sm">
           <p className="font-semibold">📡 {t('offlineTitle')}</p>
           <p className="mt-1">{t('offlineText')}</p>
           {text.trim() && (
             <button
               onClick={handleSaveOffline}
-              className="mt-3 bg-purple-700 text-white font-semibold px-4 py-2 rounded-lg"
+              className="mt-3 bg-brand-700 text-white font-semibold px-4 py-2 rounded-xl"
             >
               {t('saveForLater')}
             </button>
@@ -148,7 +148,7 @@ export default function Check() {
 
       {/* Error */}
       {error && (
-        <div className="bg-red-50 border border-red-300 text-red-800 rounded-xl p-3 text-sm">
+        <div className="bg-rose-50 border border-rose-300 text-rose-800 rounded-2xl p-3 text-sm">
           {error}
         </div>
       )}
@@ -157,29 +157,29 @@ export default function Check() {
       {result && (
         <div className="space-y-3">
           {isUrgent && (
-            <div className="bg-red-600 text-white rounded-xl p-4">
-              <p className="font-bold">⚠️ {t('urgentTitle')}</p>
-              <p className="text-sm mt-1">{t('urgentText')}</p>
+            <div className="bg-rose-50 border-2 border-rose-200 text-rose-900 rounded-3xl p-4">
+              <p className="font-bold">🤍 {t('urgentTitle')}</p>
+              <p className="text-sm mt-1 leading-relaxed">{t('urgentText')}</p>
               <div className="flex gap-2 mt-3">
-                <a href="tel:991" className="flex-1 bg-white text-red-700 text-center font-bold py-2 rounded-lg">📞 991</a>
-                <a href="tel:7711" className="flex-1 bg-white text-red-700 text-center font-bold py-2 rounded-lg">📞 7711</a>
+                <a href="tel:991" className="flex-1 bg-rose-600 text-white text-center font-bold py-2.5 rounded-2xl">📞 991</a>
+                <a href="tel:7711" className="flex-1 bg-rose-600 text-white text-center font-bold py-2.5 rounded-2xl">📞 7711</a>
               </div>
             </div>
           )}
 
-          <div className={`border-2 rounded-xl p-4 ${severityStyle[result.severity]}`}>
+          <div className={`border-2 rounded-2xl p-4 ${severityStyle[result.severity]}`}>
             <div className="flex justify-between items-center">
               <span className="text-lg font-bold">{t(`cat_${result.category}`)}</span>
               <span className="text-sm font-semibold px-3 py-1 rounded-full bg-white/70">
                 {t(`sev_${result.severity}`)}
               </span>
             </div>
-            <p className="mt-2 text-gray-800">{explanation}</p>
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-2 text-stone-800">{explanation}</p>
+            <p className="mt-1 text-xs text-stone-500">
               {t('confidence')}: {Math.round(result.confidence * 100)}%
             </p>
             {result.language && (
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-stone-500">
                 {t('detectedLang')}: {t(`lang_${result.language}`)}
                 {['afaan_oromoo', 'tigrinya'].includes(result.language) && ` (${t('beta')})`}
               </p>
@@ -187,9 +187,9 @@ export default function Check() {
           </div>
 
           {steps.length > 0 && (
-            <div className="bg-white rounded-xl p-4 shadow-sm">
-              <h2 className="font-semibold text-gray-900 mb-2">{t('whatYouCanDo')}</h2>
-              <ol className="list-decimal list-inside space-y-1 text-gray-700">
+            <div className="bg-white rounded-2xl p-4 shadow-soft">
+              <h2 className="font-semibold text-stone-900 mb-2">{t('whatYouCanDo')}</h2>
+              <ol className="list-decimal list-inside space-y-1 text-stone-700">
                 {steps.map((s, i) => <li key={i}>{s}</li>)}
               </ol>
             </div>
@@ -199,20 +199,20 @@ export default function Check() {
             <div className="flex gap-2">
               <button
                 onClick={handleSave}
-                className="flex-1 bg-purple-700 text-white font-semibold py-3 rounded-xl"
+                className="flex-1 bg-brand-700 text-white font-semibold py-3 rounded-2xl"
               >
                 {t('saveEvidence')}
               </button>
               <Link
                 to="/takedown"
-                className="flex-1 border-2 border-purple-700 text-purple-700 text-center font-semibold py-3 rounded-xl"
+                className="flex-1 border-2 border-brand-700 text-brand-700 text-center font-semibold py-3 rounded-2xl"
               >
                 {t('howToReport')}
               </Link>
             </div>
           )}
 
-          <p className="text-xs text-gray-500 text-center">ℹ️ {t('aiDisclaimer')}</p>
+          <p className="text-xs text-stone-500 text-center">ℹ️ {t('aiDisclaimer')}</p>
         </div>
       )}
     </div>

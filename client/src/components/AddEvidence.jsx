@@ -6,7 +6,7 @@ import { sha256Hex, bufToB64 } from '../lib/crypto'
 const PLATFORMS = ['Telegram', 'Facebook', 'TikTok', 'Instagram', 'WhatsApp', 'SMS', 'Other']
 const MAX_IMAGE = 5 * 1024 * 1024 // 5 MB
 const input =
-  'w-full rounded-xl border border-purple-200 p-3 bg-white focus:outline-none focus:ring-2 focus:ring-purple-400'
+  'w-full rounded-2xl border border-brand-100 p-3 bg-white focus:outline-none focus:ring-2 focus:ring-brand-300'
 
 export default function AddEvidence({ cryptoKey, prefill, onSaved, onCancel }) {
   const { t } = useLang()
@@ -66,15 +66,15 @@ export default function AddEvidence({ cryptoKey, prefill, onSaved, onCancel }) {
   }
 
   return (
-    <div className="bg-white rounded-xl p-4 shadow-sm space-y-3">
+    <div className="bg-white rounded-2xl p-4 shadow-soft space-y-3">
       {/* Text or screenshot */}
       <div className="flex gap-2">
         {['text', 'image'].map((k) => (
           <button
             key={k}
             onClick={() => setType(k)}
-            className={`flex-1 py-2 rounded-lg border ${
-              type === k ? 'bg-purple-700 text-white border-purple-700' : 'border-purple-200 text-purple-700'
+            className={`flex-1 py-2 rounded-xl border ${
+              type === k ? 'bg-brand-700 text-white border-brand-700' : 'border-brand-100 text-brand-700'
             }`}
           >
             {k === 'text' ? t('typeText') : t('typeImage')}
@@ -94,12 +94,12 @@ export default function AddEvidence({ cryptoKey, prefill, onSaved, onCancel }) {
         <div className="space-y-2">
           <input type="file" accept="image/*" onChange={handleFile} className="w-full text-sm" />
           {file && (
-            <img src={URL.createObjectURL(file)} alt="" className="w-full rounded-lg border" />
+            <img src={URL.createObjectURL(file)} alt="" className="w-full rounded-xl border" />
           )}
         </div>
       )}
 
-      <label className="block text-sm text-gray-700">
+      <label className="block text-sm text-stone-700">
         {t('platform')}
         <select value={platform} onChange={(e) => setPlatform(e.target.value)} className={input}>
           {PLATFORMS.map((p) => (
@@ -110,24 +110,24 @@ export default function AddEvidence({ cryptoKey, prefill, onSaved, onCancel }) {
 
       <input value={sender} onChange={(e) => setSender(e.target.value)} placeholder={t('sender')} className={input} />
 
-      <label className="block text-sm text-gray-700">
+      <label className="block text-sm text-stone-700">
         {t('incidentDate')}
         <input type="date" value={incidentDate} onChange={(e) => setIncidentDate(e.target.value)} className={input} />
       </label>
 
       <textarea value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('note')} rows={2} className={input} />
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-rose-600">{error}</p>}
 
       <div className="flex gap-2">
         <button
           onClick={handleSave}
           disabled={!canSave || saving}
-          className="flex-1 bg-purple-700 text-white font-semibold py-3 rounded-xl disabled:opacity-50"
+          className="flex-1 bg-brand-700 text-white font-semibold py-3 rounded-2xl disabled:opacity-50"
         >
           {saving ? t('saving') : t('save')}
         </button>
-        <button onClick={onCancel} className="px-4 py-3 rounded-xl border border-gray-300 text-gray-700">
+        <button onClick={onCancel} className="px-4 py-3 rounded-2xl border border-stone-300 text-stone-700">
           {t('cancel')}
         </button>
       </div>
