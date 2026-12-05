@@ -12,6 +12,7 @@ import HelpPro from './pages/HelpPro'
 import HelpChat from './pages/HelpChat'
 import ProDashboard from './pages/ProDashboard'
 import { VaultSessionProvider } from './VaultSession'
+import FakeAccountDetector from './pages/FakeAccountDetector'
 
 const AUTO_LOCK_MS = 2 * 60 * 1000 // 2 minutes
 
@@ -42,8 +43,9 @@ export default function App() {
         <Route path="/help" element={<Help />} />
         <Route path="/help/pro/:proId" element={<HelpPro />} />
         <Route path="/help/chat/:caseId" element={<HelpChat />} />
+        <Route path="/fake-account-detector" element={<FakeAccountDetector />} />
       </Route>
     </Routes>
     </VaultSessionProvider>
   )
-}
+}

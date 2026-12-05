@@ -6,6 +6,12 @@ const cards = [
   { to: '/vault', icon: '🔒', title: 'vaultTitle', desc: 'vaultDesc' },
   { to: '/takedown', icon: '📢', title: 'takedownTitle', desc: 'takedownDesc' },
   { to: '/help', icon: '💬', title: 'helpTitle', desc: 'helpDesc' },
+  {
+    to: '/fake-account-detector',
+    icon: '🕵️',
+    title: 'fakeAccountTitle',
+    desc: 'fakeAccountDesc',
+  },
 ]
 
 export default function Home() {
