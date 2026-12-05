@@ -52,3 +52,26 @@ export async function deleteItem(id) {
 export async function wipeVault() {
   await store.clear()
 }
+
+// ---------- "Get help" conversations ----------
+// The secret key of each conversation is kept here, locked with her passcode.
+// Without the passcode, nobody can see that a conversation exists.
+
+export async function listCases(key) {
+  const locked = await store.getItem('cases')
+  return locked ? decryptJSON(key, locked) : []
+}
+
+async function saveCases(key, cases) {
+  await store.setItem('cases', await encryptJSON(key, cases))
+}
+
+export async function addCase(key, savedCase) {
+  const cases = await listCases(key)
+  await saveCases(key, [savedCase, ...cases])
+}
+
+export async function removeCase(key, caseId) {
+  const cases = await listCases(key)
+  await saveCases(key, cases.filter((c) => c.caseId !== caseId))
+}

@@ -5,6 +5,7 @@ const cards = [
   { to: '/check', icon: '🔍', title: 'checkTitle', desc: 'checkDesc' },
   { to: '/vault', icon: '🔒', title: 'vaultTitle', desc: 'vaultDesc' },
   { to: '/takedown', icon: '📢', title: 'takedownTitle', desc: 'takedownDesc' },
+  { to: '/help', icon: '💬', title: 'helpTitle', desc: 'helpDesc' },
 ]
 
 export default function Home() {

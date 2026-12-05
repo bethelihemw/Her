@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useLang } from '../LanguageContext'
-import { isSetUp, setupVault, unlockVault, listItems, deleteItem, wipeVault } from '../lib/vault'
+import { isSetUp, setupVault, unlockVault, listItems, deleteItem, wipeVault, listCases } from '../lib/vault'
+import { api, caseHeaders } from '../lib/chatApi'
 import AddEvidence from '../components/AddEvidence'
 import EvidenceCard from '../components/EvidenceCard'
 import EvidenceReport from '../components/EvidenceReport'
+import { useVaultSession } from '../VaultSession'
 const input =
   'w-full rounded-xl border border-purple-200 p-3 bg-white focus:outline-none focus:ring-2 focus:ring-purple-400'
 
@@ -15,7 +17,7 @@ export default function Vault() {
   const prefill = location.state?.prefill // message sent from the Check page
 
   const [status, setStatus] = useState('loading')
-  const [key, setKey] = useState(null) // lives in memory only
+  const { key, setKey } = useVaultSession() // memory only, shared with "Get help"
   const [items, setItems] = useState([])
   const [pass, setPass] = useState('')
   const [pass2, setPass2] = useState('')
@@ -29,7 +31,16 @@ export default function Vault() {
       setStatus('unsupported')
       return
     }
-    isSetUp().then((ok) => setStatus(ok ? 'locked' : 'setup'))
+    isSetUp().then(async (ok) => {
+      // Already opened from "Get help"? Then show it open.
+      if (ok && key) {
+        setItems(await listItems(key))
+        setStatus('open')
+      } else {
+        setStatus(ok ? 'locked' : 'setup')
+      }
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   async function refresh(k = key) {
@@ -81,8 +92,34 @@ export default function Vault() {
   }
 
   async function handleWipe() {
-    if (!window.confirm(t('confirmWipe'))) return
+    // Her conversation keys are locked with the passcode. On the locked screen,
+    // a passcode typed in the box lets us delete her conversations too.
+    let k = key
+    if (!k && pass) {
+      try {
+        k = await unlockVault(pass)
+      } catch {
+        return setError(t('wrongPass'))
+      }
+    }
+    if (!window.confirm(t(k ? 'confirmWipe' : 'confirmWipeLocked'))) return
+
+    if (k) {
+      setBusy(true)
+      const cases = await listCases(k).catch(() => [])
+      const results = await Promise.allSettled(
+        cases.map((c) => api(`/api/cases/${c.caseId}`, { method: 'DELETE', headers: caseHeaders(c) }))
+      )
+      setBusy(false)
+      // Already gone (404) is fine. Anything else: keep the keys so she can try again.
+      if (results.some((r) => r.status === 'rejected' && r.reason?.status !== 404)) {
+        window.alert(t('h_wipeFailed'))
+        return
+      }
+    }
+
     await wipeVault()
+    setPass('')
     setKey(null)
     setItems([])
     setStatus('setup')

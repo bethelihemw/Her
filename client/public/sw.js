@@ -1,10 +1,10 @@
-const CACHE = 'guardher-v1'
+const CACHE = 'guardher-v3'
 
 // Save the basic files when installed
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE).then((c) =>
-      c.addAll(['/', '/manifest.webmanifest', '/calculator.svg', '/icon-192.png'])
+      c.addAll(['/', '/manifest.webmanifest', '/calculator.png', '/icon-192.png', '/icon-512.png'])
     )
   )
   self.skipWaiting()
@@ -45,7 +45,8 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE).then((c) => c.put('/', copy))
           return res
         })
-        .catch(() => caches.match('/'))
+        // No internet: use the saved app, or a plain message if nothing is saved yet
+        .catch(async () => (await caches.match('/')) || offlineResponse())
     )
     return
   }
@@ -61,8 +62,16 @@ self.addEventListener('fetch', (event) => {
           }
           return res
         })
-        .catch(() => cached)
+        .catch(() => cached || Response.error())
       return cached || network
     })
   )
-})
+})
+
+// Shown only if there is no internet AND the app was never saved
+function offlineResponse() {
+  return new Response('Offline. Please connect to the internet once.', {
+    status: 503,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  })
+}

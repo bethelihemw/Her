@@ -2,6 +2,8 @@
 // Afaan Oromoo (om) and Tigrinya (ti) are DRAFTS: a native speaker must review them.
 // If a text is missing in a language, the app shows the Amharic version.
 
+import { helpTexts } from './translations.help.js'
+
 export const LANGUAGES = {
   am: 'አማርኛ',
   om: 'Afaan Oromoo',
@@ -400,3 +402,6 @@ export const texts = {
     blockTipText: 'ብሎክ ወይ ሪፖርት ምግባር ሓድሓደ ግዜ ነቲ በዳሊ ከቑጥዖ ይኽእል። እትነብርሉ ቦታ ዝፈልጥ እንተኾይኑ ወይ እንተፈራሪሑኪ፡ መጀመርታ ናብ 7711 ወይ እትኣምንዮ ሰብ ተዛረቢ። GuardHer ንዕኡ ፈጺሙ ኣይረኽቦን፤ ዋላ ሓንቲ ኣይነግሮን።',
   },
 }
+
+// Add the "Get help" texts to each language
+for (const lang of Object.keys(helpTexts)) Object.assign(texts[lang], helpTexts[lang])
