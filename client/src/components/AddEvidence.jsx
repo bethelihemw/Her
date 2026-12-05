@@ -10,13 +10,14 @@ const input =
 
 export default function AddEvidence({ cryptoKey, prefill, onSaved, onCancel }) {
   const { t } = useLang()
-  const [type, setType] = useState('text')
+  // A screenshot sent from "Check a message" opens on the Screenshot tab
+  const [type, setType] = useState(prefill?.image ? 'image' : 'text')
   const [text, setText] = useState(prefill?.text || '')
   const [file, setFile] = useState(null)
-  const [platform, setPlatform] = useState('Telegram')
+  const [platform, setPlatform] = useState(prefill?.platform || 'Telegram')
   const [sender, setSender] = useState('')
   const [incidentDate, setIncidentDate] = useState(new Date().toISOString().slice(0, 10))
-  const [note, setNote] = useState('')
+  const [note, setNote] = useState(prefill?.note || '')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
 
@@ -32,7 +33,7 @@ export default function AddEvidence({ cryptoKey, prefill, onSaved, onCancel }) {
     setFile(f)
   }
 
-  const canSave = type === 'text' ? text.trim() : file
+  const canSave = type === 'text' ? text.trim() : file || prefill?.image
 
   async function handleSave() {
     if (!canSave || saving) return
@@ -51,11 +52,18 @@ export default function AddEvidence({ cryptoKey, prefill, onSaved, onCancel }) {
       if (type === 'text') {
         item.text = text.trim()
         item.hash = await sha256Hex(item.text)
-      } else {
+      } else if (file) {
         const buf = await file.arrayBuffer()
         item.hash = await sha256Hex(buf) // fingerprint of the ORIGINAL file
         item.image = `data:${file.type};base64,${bufToB64(buf)}`
         item.fileName = file.name
+      } else {
+        // The original screenshot she checked (unchanged), fingerprinted the same way
+        const b64 = prefill.image.split(',')[1]
+        const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))
+        item.hash = await sha256Hex(bytes.buffer)
+        item.image = prefill.image
+        item.fileName = prefill.fileName || ''
       }
       await addItem(cryptoKey, item)
       onSaved()
@@ -95,6 +103,9 @@ export default function AddEvidence({ cryptoKey, prefill, onSaved, onCancel }) {
           <input type="file" accept="image/*" onChange={handleFile} className="w-full text-sm" />
           {file && (
             <img src={URL.createObjectURL(file)} alt="" className="w-full rounded-xl border" />
+          )}
+          {!file && prefill?.image && (
+            <img src={prefill.image} alt="" className="w-full rounded-xl border" />
           )}
         </div>
       )}

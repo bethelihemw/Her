@@ -1,6 +1,19 @@
 
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useLang } from "../LanguageContext";
+
+// Guess the platform from the profile link, for the vault form
+function platformFromUrl(url) {
+  const u = (url || "").toLowerCase();
+  if (!u) return undefined;
+  if (u.includes("t.me") || u.includes("telegram")) return "Telegram";
+  if (u.includes("facebook") || u.includes("fb.com") || u.includes("fb.me")) return "Facebook";
+  if (u.includes("tiktok")) return "TikTok";
+  if (u.includes("instagram")) return "Instagram";
+  if (u.includes("wa.me") || u.includes("whatsapp")) return "WhatsApp";
+  return "Other";
+}
 
 /* ---------- Engine: transparent rule-based heuristics ---------- */
 const LEET = {
@@ -441,6 +454,7 @@ export default function FakeAccountDetector({
   onReport
 }) {
   const { t } = useLang();
+  const navigate = useNavigate();
 
   const [form, setForm] = useState(EMPTY);
   const [result, setResult] = useState(null);
@@ -473,13 +487,32 @@ export default function FakeAccountDetector({
   };
 
   const save = () => {
-    onSaveEvidence?.({
-      category: t("fadHeading"),
-      description: `${t("fadHeading")} (${result.score}/100)`,
-      text: form.username || form.displayName || form.url
-    });
+    // What gets written into the vault: the account and why it looks fake
+    const text = [
+      `${t("fadHeading")}: ${result.score}/100 (${result.label})`,
+      form.displayName,
+      form.username,
+      form.url,
+      form.impersonated && `→ ${form.impersonated}`,
+      ...result.indicators.slice(0, 3).map((i) => `• ${i.t}`),
+    ]
+      .filter(Boolean)
+      .join("\n");
 
-    setSaved(true);
+    const evidence = {
+      text,
+      category: "fake_account",
+      severity: { low: "low", med: "medium", high: "high" }[result.level],
+      platform: platformFromUrl(form.url),
+    };
+
+    // A parent page can take over saving; otherwise open the vault, pre-filled
+    if (onSaveEvidence) {
+      onSaveEvidence(evidence);
+      setSaved(true);
+    } else {
+      navigate("/vault", { state: { prefill: evidence } });
+    }
   };
 
   const groupLabels = {
@@ -752,19 +785,9 @@ export default function FakeAccountDetector({
               {saved ? `✔ ${t("fadSaved")}` : t("fadSaveEvidence")}
             </button>
 
-            <button
-              className="btn sec"
-              onClick={() => onReport?.(form)}
-            >
-              {t("fadReport")}
-            </button>
+        
           </div>
 
-          {!onSaveEvidence && (
-            <p className="note">
-              {t("fadDemoNote")}
-            </p>
-          )}
         </div>
       )}
     </div>

@@ -21,6 +21,8 @@ if (!process.env.GEMINI_API_KEY) {
 app.use(cors())
 // Shared evidence can contain a picture, so chat requests may be bigger
 app.use('/api/cases', express.json({ limit: '8mb' }))
+// The checker can receive a screenshot
+app.use('/api/check', express.json({ limit: '6mb' }))
 app.use(express.json({ limit: '20kb' }))
 
 // Bad JSON: return a clean error and never print the message
@@ -41,8 +43,18 @@ app.get('/api/health', (req, res) => res.json({ ok: true }))
 app.post('/api/check', async (req, res) => {
   const text = (req.body?.text || '').trim()
 
-  if (!text) {
-    return res.status(400).json({ error: 'Please paste a message.' })
+  // Optional screenshot, sent as a data URL (data:image/jpeg;base64,...)
+  let image = null
+  if (req.body?.image) {
+    const m = String(req.body.image).match(/^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/)
+    if (!m || m[2].length > 5.5 * 1024 * 1024) {
+      return res.status(400).json({ error: 'This picture cannot be checked. Please try a smaller screenshot.' })
+    }
+    image = { mimeType: m[1], data: m[2] }
+  }
+
+  if (!text && !image) {
+    return res.status(400).json({ error: 'Please paste a message or choose a screenshot.' })
   }
   if (text.length > 2000) {
     return res.status(400).json({ error: 'Message too long (max 2000 characters).' })
@@ -51,7 +63,7 @@ app.post('/api/check', async (req, res) => {
   try {
     // Only Oromo or Tigrinya need an extra local answer
     const uiLang = ['om', 'ti'].includes(req.body?.lang) ? req.body.lang : null
-    const result = await checkMessage(text, uiLang)
+    const result = await checkMessage(text, uiLang, image)
     res.json(result)
   } catch (err) {
     // Log the error only, NEVER the message itself (privacy)
