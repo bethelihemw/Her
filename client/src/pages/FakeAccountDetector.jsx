@@ -752,12 +752,12 @@ export default function FakeAccountDetector({
               {saved ? `✔ ${t("fadSaved")}` : t("fadSaveEvidence")}
             </button>
 
-            <button
+            {/* <button
               className="btn sec"
               onClick={() => onReport?.(form)}
             >
               {t("fadReport")}
-            </button>
+            </button> */}
           </div>
 
           {!onSaveEvidence && (
